@@ -1,0 +1,36 @@
+# NASLOV: Pametni kalkulator porabe električne energije v gospodinjstvu
+# OPIS: Program je namenjen vsem uporabnikom v gospodinjstvu.
+# Izračuna porabo električne energije naprave v kWh.
+# Formula: poraba (kWh) = (moč v W / 1000) * čas delovanja v urah.
+# Program oceni, ali je poraba nizka ali visoka.
+
+ponovi = "da"
+
+# Zanka omogoča večkratno uporabo programa
+while ponovi == "da":
+    # Vnos moči naprave
+    moc = float(input("Vnesi moč naprave v vatih (W): "))
+
+    # Vnos časa delovanja
+    cas = float(input("Vnesi čas delovanja v urah: "))
+
+    # Preverjanje pravilnosti vnosa
+    if moc < 0 or cas < 0:
+        print("Moč in čas ne smeta biti negativna!")
+    else:
+        # Izračun porabe
+        poraba = (moc / 1000) * cas
+
+        # Določitev ocene porabe
+        if poraba < 1:
+            ocena = "nizka"
+        else:
+            ocena = "visoka"
+
+        # Končni izpis
+        print("Poraba električne energije znaša", round(poraba, 2), "kWh, kar pomeni", ocena, "porabo.")
+
+    # Vprašanje za ponovni izračun
+    ponovi = input("Ali želiš nov izračun? (da/ne): ")
+
+print("Hvala za uporabo pametnega kalkulatorja!")
